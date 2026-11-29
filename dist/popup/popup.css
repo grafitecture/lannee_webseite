@@ -333,3 +333,44 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   .termin.ist-naechstes.ist-offen{animation:none;box-shadow:0 .3rem .9rem rgb(15 40 28 / .25),0 0 0 .2rem rgb(36 92 67 / .35)}
 }
+
+/* Goldstaub (Martin, 29.11.2026: „grünes Feld pulsiert, wenn offen, wirft noch ganz leicht Goldstaub“):
+   popup.js hängt während der Öffnungszeit span.goldstaub mit 12 Körnchen an das Feld. Die Körnchen lösen sich
+   im Takt des Pulses (1,8 s) an der Oberkante und den Seiten, steigen nach außen auf und verglühen.
+   Nur ein paar gleichzeitig sichtbar, klein und halbtransparent. Größe in em = wächst mit dem Feld.
+   Lage, Flugbahn, Dauer und Verzögerung je Körnchen über nth-child (keine Inline-Styles wegen CSP). */
+.termin.ist-naechstes{position:relative}
+.goldstaub{position:absolute;inset:0;pointer-events:none;z-index:1}
+.goldstaub i{
+  --g:max(3px, .1em);
+  position:absolute;left:var(--x);top:var(--y);width:var(--g);height:var(--g);margin:calc(var(--g) / -2) 0 0 calc(var(--g) / -2);
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 34%, #fff2c8 0 16%, #ecbf5f 42%, #c08d34 68%, rgb(192 141 52 / 0) 74%);
+  box-shadow:0 0 .18em .02em rgb(224 178 86 / .6);
+  opacity:0;
+  animation:goldstaub var(--d) cubic-bezier(.2, .6, .35, 1) var(--v) infinite}
+.goldstaub i:nth-child(odd){--g:max(2.5px, .075em)}
+.goldstaub i:nth-child(3n){--g:max(4px, .13em)}
+.goldstaub i:nth-child(1){--x:14%;--y:4%;--dx:-.55em;--dy:-1.15em;--d:2.7s;--v:.9s;--o:.75}
+.goldstaub i:nth-child(2){--x:38%;--y:0%;--dx:-.2em;--dy:-1.45em;--d:3.6s;--v:1.2s;--o:.6}
+.goldstaub i:nth-child(3){--x:62%;--y:2%;--dx:.25em;--dy:-1.3em;--d:2.7s;--v:1.5s;--o:.8}
+.goldstaub i:nth-child(4){--x:88%;--y:6%;--dx:.6em;--dy:-1.05em;--d:3.6s;--v:2.7s;--o:.65}
+.goldstaub i:nth-child(5){--x:100%;--y:28%;--dx:.75em;--dy:-.6em;--d:2.7s;--v:3.3s;--o:.55}
+.goldstaub i:nth-child(6){--x:0%;--y:32%;--dx:-.75em;--dy:-.55em;--d:3.6s;--v:3.6s;--o:.55}
+.goldstaub i:nth-child(7){--x:50%;--y:0%;--dx:.05em;--dy:-1.6em;--d:3.6s;--v:4.5s;--o:.7}
+.goldstaub i:nth-child(8){--x:24%;--y:2%;--dx:-.4em;--dy:-1.25em;--d:2.7s;--v:5.1s;--o:.6}
+.goldstaub i:nth-child(9){--x:76%;--y:0%;--dx:.45em;--dy:-1.35em;--d:2.7s;--v:5.4s;--o:.7}
+.goldstaub i:nth-child(10){--x:96%;--y:12%;--dx:.7em;--dy:-.9em;--d:3.6s;--v:6.3s;--o:.5}
+.goldstaub i:nth-child(11){--x:4%;--y:14%;--dx:-.65em;--dy:-.95em;--d:2.7s;--v:6.9s;--o:.6}
+.goldstaub i:nth-child(12){--x:44%;--y:1%;--dx:-.1em;--dy:-1.5em;--d:3.6s;--v:7.2s;--o:.65}
+@keyframes goldstaub{
+  0%{opacity:0;transform:translate(0, 0) scale(.5)}
+  12%{opacity:var(--o);transform:translate(calc(var(--dx) * .12), calc(var(--dy) * .12)) scale(1)}
+  45%{opacity:calc(var(--o) * .85)}
+  60%{opacity:calc(var(--o) * .35)}
+  70%{opacity:calc(var(--o) * .7)}
+  100%{opacity:0;transform:translate(var(--dx), var(--dy)) scale(.3)}
+}
+@media (prefers-reduced-motion:reduce){
+  .goldstaub{display:none}
+}

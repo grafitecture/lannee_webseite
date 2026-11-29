@@ -106,18 +106,26 @@
 })();
 
 /* Aktuelles Datumsfeld pulsiert, solange geöffnet ist – Sa/So 16–22 Uhr am aktuellen Adventswochenende
-   (Martin, 28.11.2026). Prüft jede Minute neu, damit es um 16 Uhr anfängt und um 22 Uhr aufhört. */
+   (Martin, 28.11.2026), und wirft dabei ganz leicht Goldstaub (29.11.2026). Prüft jede Minute neu, damit es um 16 Uhr anfängt und um 22 Uhr aufhört. */
 (() => {
   const termin = document.querySelector('.termin.ist-naechstes[data-samstag]');
   if (!termin) return;
   const [j, m, t] = termin.dataset.samstag.split('-').map(Number);
+  const staub = document.createElement('span');
+  staub.className = 'goldstaub';
+  staub.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 12; i++) staub.append(document.createElement('i'));
   const pruefen = () => {
     const jetzt = new Date();
     const tag = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate()).getTime();
     const sa = new Date(j, m - 1, t).getTime();
     const so = new Date(j, m - 1, t + 1).getTime();
     const h = jetzt.getHours();
-    termin.classList.toggle('ist-offen', (tag === sa || tag === so) && h >= 16 && h < 22);
+    const offen = (tag === sa || tag === so) && h >= 16 && h < 22;
+    termin.classList.toggle('ist-offen', offen);
+    // Goldstaub nur, solange geöffnet ist (Martin, 29.11.2026) – Aussehen und Flugbahnen in popup.css
+    if (offen && !staub.isConnected) termin.append(staub);
+    else if (!offen && staub.isConnected) staub.remove();
   };
   pruefen();
   setInterval(pruefen, 60000);

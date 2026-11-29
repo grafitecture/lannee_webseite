@@ -12,6 +12,7 @@ Website L’ANNÉE × Austern & Bubbles (Mannheim) mit Garage, Kiosque, Marché.
 - **Impressum ohne David Werner** (Martin, 28.11.2026, 17:40): „Vertreten durch“ und „Verantwortlich nach § 18 Abs. 2 MStV“ nennen nur noch Eric Schweppe – in `dist/popup/impressum/index.html` und `dist/eric.html`.
 
 - **Aktuelles Datumsfeld pulsiert zu den Öffnungszeiten** (Martin, 28.11.2026, 17:58): `popup.js` setzt `ist-offen` auf `.termin.ist-naechstes`, wenn heute Sa/So dieses Wochenendes und 16–22 Uhr ist (prüft jede Minute neu); `popup.css` Animation `termin-puls` (1,8 s, Skalierung 1 → 1,05 und grüner Ring nach außen), bei reduzierter Bewegung nur ein ruhiger Ring. `popup.css?v=20`, `popup.js?v=5`.
+- **Goldstaub am pulsierenden Datumsfeld** (Martin, 29.11.2026: „grünes Feld pulsiert, wenn offen, wirft noch ganz leicht Goldstaub“): solange `ist-offen` gilt, hängt `popup.js` an das Feld `span.goldstaub` (`aria-hidden`) mit 12 `<i>`-Körnchen und entfernt es um 22 Uhr wieder. `popup.css`: Körnchen 0,075–0,13 em (mind. 2,5–4 px, wachsen mit dem Feld), Goldverlauf mit kleinem Glanzpunkt und leichtem Schein; lösen sich an Oberkante/Seiten, steigen 0,6–1,6 em nach außen auf und verglühen (Dauer 2,7/3,6 s = 1,5/2 × Pulstakt, Verzögerungen in 0,3-s-Schritten), meist 3–7 gleichzeitig sichtbar. Lage/Flugbahn je Körnchen über `nth-child` (keine Inline-Styles wegen CSP). Bei reduzierter Bewegung kein Goldstaub. `popup.css?v=24`, `popup.js?v=6`.
 
 ## Stand (Umstellung 15.11.2026 – ersetzt alle älteren Vorgaben)
 
