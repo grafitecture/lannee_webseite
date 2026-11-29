@@ -227,7 +227,8 @@ a{color:inherit}
 /* Drei Orte von Austern & Bubbles */
 .orte{display:grid;gap:clamp(2.75rem, 5vw, 2.5rem);margin:clamp(3rem, 6vw, 4.5rem) 0 0;padding:0;list-style:none}
 .ort-bild{position:relative}
-.ort-bild img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
+/* Handy (einspaltig): Bilder ungekürzt in voller Höhe, 3 : 4 wie die Dateien (Martin, 29.11.2026; vorher quer 3 : 2 beschnitten) */
+.ort-bild img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius)}
 .ort-rolle{position:absolute;left:.75rem;bottom:.75rem;margin:0;padding:.35rem .8rem;border-radius:999px;background:var(--schnee);color:var(--tinte);font-size:var(--fs-p);font-weight:600;line-height:1.2;box-shadow:0 .25rem .75rem rgb(0 0 0 / .25)}
 .ort-rolle-eigen{background:var(--tinte);color:var(--champagner)}
 /* Kiosk (Martin, 27.11.2026): Foto der Baustelle von außen, darüber der Hinweis „NEUERÖFFNUNG 2027“.
