@@ -230,22 +230,21 @@ a{color:inherit}
 .ort-bild img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
 .ort-rolle{position:absolute;left:.75rem;bottom:.75rem;margin:0;padding:.35rem .8rem;border-radius:999px;background:var(--schnee);color:var(--tinte);font-size:var(--fs-p);font-weight:600;line-height:1.2;box-shadow:0 .25rem .75rem rgb(0 0 0 / .25)}
 .ort-rolle-eigen{background:var(--tinte);color:var(--champagner)}
-/* Kiosk (Martin, 27.11.2026): Foto der Baustelle von außen, darüber ein Störer „NEUERÖFFNUNG 2027“ –
-   Siegel in Neongrün oben rechts, leicht gedreht, ragt etwas über die Bildkante.
-   Seit 29.11.2026 eine Stufe der Skala kleiner (Martin: „Neueröffnung-Button kleiner“): Kreis 7,5 → 5,625rem,
-   Wort small → xs, Jahr h5 → h6, Abstände und Leuchten im selben Verhältnis. */
+/* Kiosk (Martin, 27.11.2026): Foto der Baustelle von außen, darüber der Hinweis „NEUERÖFFNUNG 2027“.
+   Seit 29.11.2026 (Martin: „als Band bzw. Balken, schön klein, dezent“) kein rundes Siegel mehr, sondern ein
+   schmales Band über die Oberkante des Fotos: Tannengrün halbtransparent, Schrift xs in Versalien im
+   Neongrün aus dem Kiosk-Foto (#11e4a2) mit leichtem Schein, feine Neonlinie unten. */
 .ort-bild .bild-baustelle{object-position:50% 62%}
 .ort-stoerer{
-  position:absolute;top:-.45rem;right:-.3rem;z-index:1;margin:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  width:5.625rem;aspect-ratio:1;border-radius:50%;
-  /* Neongrün aus dem Kiosk-Foto (kiosque-gruenes-licht, #11e4a2) – Martin, 28.11.2026 */
-  background:radial-gradient(circle at 38% 32%, #8affd6 0%, #11e4a2 48%, #0bb57f 100%);color:#062a1c;
-  box-shadow:0 0 .7rem rgb(17 228 162 / .75),0 0 1.8rem rgb(17 228 162 / .45),0 .3rem .85rem rgb(0 0 0 / .3),inset 0 0 0 .15rem rgb(255 255 255 / .4),inset 0 0 0 .225rem rgb(6 90 60 / .35);
-  transform:rotate(-10deg);text-align:center;line-height:1
+  position:absolute;top:0;left:0;right:0;z-index:1;margin:0;
+  display:flex;justify-content:center;align-items:baseline;gap:.6em;
+  padding:.45rem .75rem;border-radius:var(--radius) var(--radius) 0 0;
+  background:rgb(6 30 20 / .62);-webkit-backdrop-filter:blur(.375rem);backdrop-filter:blur(.375rem);
+  border-bottom:1px solid rgb(17 228 162 / .45);
+  color:#11e4a2;font-size:var(--fs-xs);font-weight:600;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;
+  text-shadow:0 0 .5rem rgb(17 228 162 / .45)
 }
-.stoerer-wort{font-size:var(--fs-xs);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.stoerer-jahr{margin-top:.15rem;font-family:var(--display);font-weight:800;font-size:var(--fs-h6);letter-spacing:-.02em}
+.stoerer-jahr{letter-spacing:.12em}
 .ort h3{margin:1.25rem 0 0;font-family:var(--display);font-weight:800;font-size:var(--fs-h5);line-height:1.05;letter-spacing:-.025em}
 .ort-adresse{margin:.35rem 0 0;color:rgb(18 32 24 / .72)}
 .ort p:last-child{margin:.85rem 0 0;line-height:1.55}
