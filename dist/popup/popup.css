@@ -87,6 +87,9 @@ a{color:inherit}
 /* 15 Bilder im Wechsel (popup.js): weiche Überblendung 1,8 s, dazu ein langsames Herauszoomen */
 .fenster-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;scale:1.06;transition:opacity 1.8s ease, scale 9s linear}
 .fenster-bild.ist-sichtbar{opacity:1;scale:1}
+.fb-e1{object-position:50% 72%}
+.fb-e2{object-position:50% 55%}
+.fb-e3{object-position:50% 48%}
 .fb-n1{object-position:50% 70%}
 .fb-n2{object-position:50% 45%}
 .fb-n3{object-position:50% 40%}
