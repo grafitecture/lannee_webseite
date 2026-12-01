@@ -14,7 +14,8 @@
   --fs-xs:.64rem;
 
   /* Farben aus Erics Karte */
-  --gruen:#214b37;
+  /* Grün seit 01.12.2026 wie „Advent Pop-up“ auf der Startseite (Martin: „Grün vom Advent Pop-up verwenden“; vorher #214b37 aus Erics Karte) */
+  --gruen:#245c43;
   --dunkel:#19392b;
   --creme:#f8f3e8;
   --text:#262b27;
@@ -89,12 +90,12 @@ a{color:inherit}
 .leiste{
   max-width:76rem;margin:0 auto;padding:.9rem 1.25rem;
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1.5rem;
-  border-bottom:1px solid rgb(33 75 55 / .25);color:var(--gruen);font-size:var(--fs-small)
+  border-bottom:1px solid rgb(36 92 67 / .25);color:var(--gruen);font-size:var(--fs-small)
 }
 .leiste .ort{margin:0;letter-spacing:.02em}
 .leiste .ort a{font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none}
 .leiste ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
-.leiste ul a{font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid rgb(33 75 55 / .35);padding:.2rem 0}
+.leiste ul a{font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid rgb(36 92 67 / .35);padding:.2rem 0}
 .leiste a:hover,.leiste a:focus-visible{border-bottom-color:currentColor}
 
 /* Zwei Karten (Speisen, Getränke) – nebeneinander, sobald genug Platz ist */
@@ -107,7 +108,7 @@ a{color:inherit}
 }
 .karte{
   container-type:inline-size;
-  border:1px solid var(--gruen);outline:1px solid rgb(33 75 55 / .35);outline-offset:3px;
+  border:1px solid var(--gruen);outline:1px solid rgb(36 92 67 / .35);outline-offset:3px;
   padding:1rem 1rem 1.25rem;background:var(--creme)
 }
 @media (min-width:30rem){.karte{padding:1.25rem 1.5rem 1.5rem}}
@@ -158,7 +159,7 @@ sup{font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;line-height:0
   margin:.6rem 0 .15rem;padding:0 .2rem;display:flex;align-items:center;gap:.6rem;
   color:var(--gruen);font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase
 }
-.zwischen::after{content:"";flex:1;height:1px;background:rgb(33 75 55 / .4)}
+.zwischen::after{content:"";flex:1;height:1px;background:rgb(36 92 67 / .4)}
 .austern{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:center}
 @container (min-width:30rem){
   .austern{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem}
@@ -192,7 +193,7 @@ sup{font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;line-height:0
 }
 
 /* Hinweise unten auf der Karte */
-.karte-fuss{margin-top:1.25rem;padding-top:.75rem;border-top:1px solid rgb(33 75 55 / .4);text-align:center;font-size:var(--fs-small);color:var(--grau)}
+.karte-fuss{margin-top:1.25rem;padding-top:.75rem;border-top:1px solid rgb(36 92 67 / .4);text-align:center;font-size:var(--fs-small);color:var(--grau)}
 .karte-fuss p{margin:.15rem 0}
 .fussnoten span{white-space:nowrap}
 .fussnoten sup{margin:0 .15em 0 0;font-weight:700}
@@ -217,3 +218,34 @@ a:focus-visible{outline:2px solid var(--gruen);outline-offset:2px}
 /* Nur /popup/karte/ (28.11.2026): ohne Kopf und Leiste – Karten beginnen oben mit etwas Luft, PDF-Link im Fuß */
 .nur-karte .karten{padding-top:clamp(1.25rem, 4vw, 2.5rem)}
 .pdf-link{font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid currentColor;padding:.2rem 0}
+
+/* Dritte Seite „Unsere Marken“ (Martin, 01.12.2026): die Logos aus dem früheren Laufband der Startseite,
+   im Grün vom „Advent Pop-up“ auf Creme, über die volle Breite am Ende der Karte. Jedes Logo in einem gleich großen Fach,
+   Größe nach eigenem Seitenverhältnis (--ratio = viewBox), Zeilen mittig. */
+@media (min-width:66rem){.karte-marken{grid-column:1/-1}}
+.marken{
+  list-style:none;margin:.5rem 0 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  --fach:50%;--logo-h:2.6rem
+}
+@container (min-width:30rem){.marken{--fach:33.333%;--logo-h:3rem}}
+@container (min-width:46rem){.marken{--fach:25%;--logo-h:3.25rem}}
+@container (min-width:62rem){.marken{--fach:20%;--logo-h:3.5rem}}
+.marken li{flex:0 0 var(--fach);display:flex;justify-content:center;align-items:center;min-height:calc(var(--logo-h) * 1.9);padding:.5rem .75rem}
+.marke{display:block;width:min(100%, calc(var(--logo-h) * var(--ratio, 3)));height:auto;aspect-ratio:var(--ratio, 3);overflow:hidden}
+.bruch-mark{--ratio:2.566}
+.jacquesson-mark{--ratio:2.75}
+.kys-marine-mark{--ratio:3.284}
+.orangina-mark{--ratio:3.8776}
+.coca-cola-mark{--ratio:3.1801}
+.schweppes-wordmark-mark{--ratio:3.4483}
+.pelforth-mark{--ratio:4.325}
+.weinrefugium-mark{--ratio:1.2842}
+.der-franzos-mark{--ratio:0.914}
+.perrier-mark{--ratio:1.4516}
+.lillet-mark{--ratio:4.8}
+.oyster-gin-mark{--ratio:1.68}
+.citadelle-mark{--ratio:2.3798}
+/* Hohe, schmale Logos (Der Franzos’, Weinrefugium, Perrier, Oyster Gin) etwas größer, damit sie neben den breiten Schriftzügen bestehen; Der Franzos’ (feine Zeichnung) noch etwas mehr */
+.der-franzos-mark,.weinrefugium-mark,.perrier-mark,.oyster-gin-mark{width:min(100%, calc(var(--logo-h) * 1.3 * var(--ratio)))}
+.der-franzos-mark{width:min(100%, calc(var(--logo-h) * 1.75 * var(--ratio)))}

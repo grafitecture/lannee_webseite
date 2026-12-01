@@ -9,7 +9,7 @@
   <title>Speisen &amp; Getränke – Advent-Pop-up · L’ANNÉE</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/popup/karte/karte.css?v=1">
+  <link rel="stylesheet" href="/popup/karte/karte.css?v=2">
 </head>
 <body class="nur-karte">
   <!-- Eigene Karte nur für /popup (Martin, 28.11.2026): ohne Kopf und ohne Leiste, nur Speisen und Getränke.
@@ -161,10 +161,76 @@
         <p>Alle Preise in Euro inkl. MwSt. · Alkoholische Getränke nur an Personen ab 16 bzw. 18 Jahren.</p>
       </footer>
     </section>
+
+    <!-- Dritte Seite „Unsere Marken“ (Martin, 01.12.2026: „Logo-Slider löschen, Logos auf der Karte platzieren, am Schluss, eine neue Seite“):
+         die 13 Logos aus dem bisherigen Laufband der Startseite, im Grün vom „Advent Pop-up“ (#245c43) auf Creme. Filter darunter einmal definiert. -->
+    <section class="karte karte-marken" id="marken" aria-labelledby="titel-marken">
+      <h2 class="karte-titel" id="titel-marken">Unsere Marken</h2>
+      <ul class="marken">
+        <li><svg class="marke drink-mark bruch-mark" viewBox="174 8 136 53" role="img" aria-label="Getränke Bruch, Ludwigshafen">
+            <image href="/assets/bruch-original.png" width="950" height="146" filter="url(#bruch-gruen)"/>
+            </svg></li>
+        <li><svg class="marke jacquesson-mark" viewBox="120 15 605 220" role="img" aria-label="Champagne Jacquesson">
+            <image href="/assets/jacquesson-original.jpeg" width="874" height="259" filter="url(#jacquesson-gruen)"/>
+            </svg></li>
+        <li><svg class="marke kys-marine-mark" viewBox="113 22 532 162" role="img" aria-label="kys. marine">
+            <image href="/assets/kys-marine-original.jpeg" width="805" height="235" filter="url(#kys-marine-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark orangina-mark" viewBox="1 110 190 49" role="img" aria-label="Orangina">
+            <image href="/assets/orangina-original.svg" width="192.756" height="192.756" filter="url(#orangina-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark coca-cola-mark" viewBox="0 0 512 161" role="img" aria-label="Coca-Cola">
+            <image href="/assets/coca-cola-original.svg" width="512" height="161" filter="url(#coca-cola-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark schweppes-wordmark-mark" viewBox="14 100 500 145" role="img" aria-label="Schweppes">
+            <image href="/assets/schweppes-wordmark-original.jpeg" width="533" height="330" filter="url(#schweppes-wordmark-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark pelforth-mark" viewBox="10 80 173 40" role="img" aria-label="Pelforth Bier">
+            <image href="/assets/pelforth-original.svg" width="192.756" height="192.756" filter="url(#pelforth-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark weinrefugium-mark" viewBox="40 22 122 95" role="img" aria-label="Weinrefugium">
+            <image href="/assets/weinrefugium-original.jpeg" width="238" height="180" filter="url(#weinrefugium-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark der-franzos-mark" viewBox="48 37 340 372" role="img" aria-label="Der Franzos’">
+            <image href="/assets/der-franzos-original.jpeg" width="402" height="431" filter="url(#der-franzos-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark perrier-mark" viewBox="0 0 90 62" role="img" aria-label="Perrier">
+            <image href="/assets/perrier-original.png" width="90" height="62" filter="url(#perrier-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark lillet-mark" viewBox="45 0 168 35" role="img" aria-label="Lillet">
+            <image href="/assets/lillet-original.png" width="250" height="35" filter="url(#lillet-gruen)"/>
+            </svg></li>
+        <li><svg class="marke drink-mark oyster-gin-mark" viewBox="0 0 126 75" role="img" aria-label="Oyster Fine de Claire Adriatic Gin">
+            <g fill="#245c43" text-anchor="middle" font-family="Georgia, serif">
+            <text x="63" y="26" font-size="29" letter-spacing="1">OYSTER</text>
+            <text x="63" y="43" font-size="17" font-style="italic">Fine de Claire</text>
+            <text x="64" y="58" font-size="12" letter-spacing="2">ADRIATIC</text>
+            <text x="64" y="73" font-size="16" letter-spacing="2">GIN</text>
+            </g>
+            </svg></li>
+        <li><svg class="marke drink-mark citadelle-mark" viewBox="0 0 314.11 131.99" role="img" aria-label="Citadelle Gin">
+            <image href="/assets/citadelle-original.svg" width="314.11" height="131.99" filter="url(#citadelle-gruen)"/>
+            </svg></li>
+      </ul>
+    </section>
+    <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <filter id="bruch-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  10 0 0 0 -9"/></filter>
+    <filter id="jacquesson-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 -1.2 0 0 1.12"/></filter>
+    <filter id="kys-marine-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 -1.2 0 0 1.12"/></filter>
+    <filter id="orangina-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  -1 0 0 0 1"/></filter>
+    <filter id="coca-cola-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 0 1 0"/></filter>
+    <filter id="schweppes-wordmark-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 -1.2 0 1.12"/></filter>
+    <filter id="pelforth-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  3 3 3 0 -8"/></filter>
+    <filter id="weinrefugium-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 -1.2 0 1.12"/></filter>
+    <filter id="der-franzos-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 -1.2 0 1.12"/></filter>
+    <filter id="perrier-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 0 1 0"/></filter>
+    <filter id="lillet-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 0 1 0"/></filter>
+    <filter id="citadelle-gruen" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1412  0 0 0 0 0.3608  0 0 0 0 0.2627  0 0 0 1 0"/></filter>
+    </defs></svg>
   </main>
 
   <footer class="fuss">
-    <p><a class="pdf-link" href="/popup/karte/austern-bubbles-popup-karte-advent-2026.pdf?v=1" target="_blank" rel="noopener">Karte als PDF <span aria-hidden="true">↗</span></a></p>
+    <p><a class="pdf-link" href="/popup/karte/austern-bubbles-popup-karte-advent-2026.pdf?v=2" target="_blank" rel="noopener">Karte als PDF <span aria-hidden="true">↗</span></a></p>
     <p><a class="zurueck-unten" href="/"><span aria-hidden="true">←</span> Zurück zum Advent-Pop-up</a></p>
     <p><a href="https://www.instagram.com/austernbubbles/" target="_blank" rel="noopener">Instagram Austern &amp; Bubbles</a> · <a href="https://www.instagram.com/lannee1898/" target="_blank" rel="noopener">Instagram L’ANNÉE</a></p>
     <p><a href="/popup/impressum/">Impressum</a> · <a href="/popup/datenschutz/">Datenschutz</a></p>

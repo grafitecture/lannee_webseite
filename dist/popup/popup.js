@@ -91,20 +91,6 @@
   setTimeout(weiter, STANDZEIT);
 })();
 
-/* Laufband im Fuß: Knopf zum Anhalten/Weiterlaufen (Martin, 28.11.2026) */
-(() => {
-  const zeile = document.querySelector('.laufband-zeile');
-  const knopf = zeile && zeile.querySelector('.laufband-pause');
-  if (!knopf) return;
-  knopf.addEventListener('click', () => {
-    const an = zeile.classList.toggle('angehalten');
-    knopf.setAttribute('aria-pressed', String(an));
-    const text = an ? 'Laufband weiterlaufen lassen' : 'Laufband anhalten';
-    knopf.setAttribute('aria-label', text);
-    knopf.title = text;
-  });
-})();
-
 /* Aktuelles Datumsfeld pulsiert, solange geöffnet ist – Sa/So 16–22 Uhr am aktuellen Adventswochenende
    (Martin, 28.11.2026), und wirft dabei ganz leicht Goldstaub (29.11.2026). Prüft jede Minute neu, damit es um 16 Uhr anfängt und um 22 Uhr aufhört. */
 (() => {

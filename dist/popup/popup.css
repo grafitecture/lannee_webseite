@@ -32,6 +32,11 @@
   --schnee:#faf7ef;
   --beere:#a3172d;
   --tinte:#122018;
+  /* L’ANNÉE-Grün = Grün der Überschrift „Advent Pop-up“ (Martin, 01.12.2026: „Grün vom Advent Pop-up verwenden“) –
+     gilt jetzt auch für „L’ANNÉE ist der Ort.“, das grüne Holzlogo und die Pop-up-Karte */
+  --gruen:#245c43;
+  --gruen-tief:#173f2d;
+  --gruen-text:rgb(36 92 67 / .82);
   --goldverlauf:linear-gradient(100deg, #b98835 0%, #f6dc97 34%, #cf9f47 58%, #f8e3a6 80%, #c4913c 100%);
 
   --text:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -61,9 +66,6 @@ a{color:inherit}
    rechts Foto randlos, der Weihnachtsmann auf der senkrechten Grenze.
    ===================================================================== */
 .advent{
-  --gruen:#245c43;
-  --gruen-tief:#173f2d;
-  --gruen-text:rgb(36 92 67 / .82);
   --creme:#f6ebdc;
   --a-h1:min(var(--fs-h1), 9.5svh, 17vw);
   --a-h4:min(var(--fs-h3), 5svh, 5.3vw);
@@ -178,7 +180,8 @@ a{color:inherit}
     --n:min(11vw, 22svh, 10rem)}
   .fenster{grid-area:fenster;margin:calc(var(--a-py) * -1) calc(var(--rand) * -1) calc(var(--a-py) * -1) 0}
   .fenster::after{background:linear-gradient(to bottom, rgb(4 18 11 / .45) 0, transparent 35%)}
-  .advent-logo{grid-area:logo;align-self:start;width:min(40rem, 40vw, 50svh);margin:var(--a-gap) 0 0;filter:drop-shadow(0 1px 1px rgb(15 40 28 / .18)) drop-shadow(0 .3rem .8rem rgb(15 40 28 / .14))}
+  /* Querformat: Logo steht auf Weiß – seit 01.12.2026 im Grün vom „Advent Pop-up“ ohne Schatten (picture in index.html); im Hochformat bleibt es weiß auf dem Foto */
+  .advent-logo{grid-area:logo;align-self:start;width:min(40rem, 40vw, 50svh);margin:var(--a-gap) 0 0;filter:none}
   .nikolaus{grid-area:auto;position:absolute;width:var(--n);top:calc(var(--a-py) + 3svh);left:calc(2 * var(--rand) + (100% - 3 * var(--rand)) * .56);translate:-50% 0;margin:0}
   .termine{column-gap:clamp(.5rem, 1.4vw, 1.25rem)}
   .termin-monat,.termin-hinweis{font-size:min(var(--a-p), 1.9vw)}
@@ -209,8 +212,8 @@ a{color:inherit}
 .satz-logo-ort{width:clamp(14rem, 9rem + 22vw, 30rem)}
 /* L’ANNÉE-Block im hellen Bereich, Abstand zum Gast-Teil */
 .gastgeber{margin-bottom:clamp(2.5rem, 6vw, 4.5rem)}
-/* Holzlogo weiß mit leichtem Schatten (Martin, 28.11.2026, 16:20) */
-.gastgeber .satz-logo-ort{filter:drop-shadow(0 1px 1px rgb(15 40 28 / .3)) drop-shadow(0 .3rem .8rem rgb(15 40 28 / .2))}
+/* „L’ANNÉE ist der Ort.“ im Grün vom „Advent Pop-up“, Holzlogo im selben Grün ohne Schatten (Martin, 01.12.2026; vorher Tinte, Logo weiß) */
+.gastgeber .satz{color:var(--gruen)}
 .satz-logo-gast{width:clamp(11rem, 7rem + 15vw, 21rem);margin-bottom:-.1em}
 .satz-rest{padding-bottom:.02em}
 .vorspann{max-width:34em;margin:clamp(1.5rem, 3vw, 2.25rem) 0 0;font-size:var(--fs-h6);line-height:1.55}
@@ -276,58 +279,8 @@ a{color:inherit}
   .insta-kreis{transition:none}
 }
 
-/* Laufband mit Markenlogos im Fuß (Martin, 28.11.2026) – nach dem Vorbild der Startseite, eigene Kopie:
-   immer sieben Logos sichtbar (Handy vier), jedes in einem Fach von 1/7 der Bandbreite, weiß auf Nacht. */
-.laufband-zeile{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
-.laufband{
-  flex:1;min-width:0;overflow:hidden;container-type:inline-size;
-  --sichtbar:7;--band-h:3.25rem;--logo-h:2.25rem;height:var(--band-h);
-  mask-image:linear-gradient(90deg,transparent,#000 1.5rem,#000 calc(100% - 1.5rem),transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5rem,#000 calc(100% - 1.5rem),transparent)
-}
-.laufband-spur{display:flex;width:max-content;height:100%;animation:laufband 55s linear infinite}
-.laufband-gruppe{display:flex;flex:none;align-items:center;height:100%}
-.laufband .brand-mark{
-  --fach:calc(100cqw / var(--sichtbar));--luft:clamp(4px, 1.6cqw, 13px);
-  --w:min(calc(var(--fach) - 2 * var(--luft)), calc(var(--logo-h) * var(--ratio, 3)));
-  display:block;flex:none;width:var(--w);height:auto;aspect-ratio:var(--ratio, 3);
-  margin:0 calc((var(--fach) - var(--w)) / 2);overflow:hidden;filter:drop-shadow(1px 2px 3px #0008)
-}
-.laufband .bruch-mark{--ratio:2.566}
-.laufband .jacquesson-mark{--ratio:2.75}
-.laufband .kys-marine-mark{--ratio:3.284}
-.laufband .orangina-mark{--ratio:3.8776}
-.laufband .coca-cola-mark{--ratio:3.1801}
-.laufband .schweppes-wordmark-mark{--ratio:3.4483}
-.laufband .pelforth-mark{--ratio:4.325}
-.laufband .weinrefugium-mark{--ratio:1.2842}
-.laufband .der-franzos-mark{--ratio:0.914}
-.laufband .perrier-mark{--ratio:1.4516}
-.laufband .lillet-mark{--ratio:4.8}
-.laufband .oyster-gin-mark{--ratio:1.68}
-.laufband .citadelle-mark{--ratio:2.3798}
-@keyframes laufband{to{transform:translateX(-50%)}}
-.laufband-zeile.angehalten .laufband-spur{animation-play-state:paused}
-@media (hover:hover){.laufband:hover .laufband-spur{animation-play-state:paused}}
-.laufband-pause{
-  flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border-radius:50%;cursor:pointer;
-  border:1px solid rgb(250 247 239 / .35);background:transparent;color:var(--schnee)
-}
-.laufband-pause svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.laufband-pause .icon-play{display:none;fill:currentColor;stroke:none}
-.laufband-zeile.angehalten .icon-pause{display:none}
-.laufband-zeile.angehalten .icon-play{display:block}
-.laufband-pause:hover,.laufband-pause:focus-visible{border-color:var(--gold-hell)}
-@media (max-width:40rem){
-  .laufband{--sichtbar:4;--band-h:2.75rem;--logo-h:1.9rem}
-  .laufband .brand-mark{--luft:clamp(3px, 1.2cqw, 6px)}
-}
-@media (prefers-reduced-motion:reduce){
-  .laufband{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
-  .laufband-spur{animation:none}
-  .laufband-gruppe[aria-hidden="true"]{display:none}
-  .laufband-pause{display:none}
-}
+/* Laufband mit Markenlogos im Fuß am 01.12.2026 entfernt (Martin: „Logo-Slider löschen“) – die Logos stehen jetzt
+   als eigene Seite „Unsere Marken“ am Ende der Pop-up-Karte /popup/karte/. Alter Stand im Git-Verlauf. */
 
 /* Aktuelles Datumsfeld pulsiert während der Öffnungszeit (Martin, 28.11.2026; Klasse ist-offen aus popup.js) */
 .termin.ist-naechstes.ist-offen{animation:termin-puls 1.8s ease-in-out infinite;transform-origin:center}
@@ -379,3 +332,6 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   .goldstaub{display:none}
 }
+
+/* Holzlogo im Hero als picture (Hochformat weiß, Querformat grün, 01.12.2026): das img bleibt das Rasterelement */
+.advent-logo-bild{display:contents}
