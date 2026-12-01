@@ -22,16 +22,18 @@
   --fs-small:.75rem;
   --fs-xs:.563rem;
 
-  --nacht:#08190f;
-  --tanne:#0f2a1d;
-  --tanne-hell:#1c4433;
+  /* Seit 01.12.2026 (Martin: „Pop-up-Grün überall verwenden, es ersetzt das dunkle Grün, z. B. Footer“) stehen alle
+     früheren Dunkelgrüns (Nacht #08190f, Tanne #0f2a1d, Tanne hell #1c4433, Tinte #122018) auf dem Grün vom „Advent Pop-up“ */
+  --nacht:#245c43;
+  --tanne:#245c43;
+  --tanne-hell:#245c43;
   --gold:#d9a94a;
   --gold-hell:#f3d58e;
   --gold-tief:#7d5a17;
   --champagner:#f4e8c6;
   --schnee:#faf7ef;
   --beere:#a3172d;
-  --tinte:#122018;
+  --tinte:#245c43;
   /* L’ANNÉE-Grün = Grün der Überschrift „Advent Pop-up“ (Martin, 01.12.2026: „Grün vom Advent Pop-up verwenden“) –
      gilt jetzt auch für „L’ANNÉE ist der Ort.“, das grüne Holzlogo und die Pop-up-Karte */
   --gruen:#245c43;
@@ -248,14 +250,14 @@ a{color:inherit}
   position:absolute;top:0;left:0;right:0;z-index:1;margin:0;
   display:flex;justify-content:center;align-items:baseline;gap:.6em;
   padding:.45rem .75rem;border-radius:var(--radius) var(--radius) 0 0;
-  background:rgb(6 30 20 / .62);-webkit-backdrop-filter:blur(.375rem);backdrop-filter:blur(.375rem);
+  background:rgb(36 92 67 / .78);-webkit-backdrop-filter:blur(.375rem);backdrop-filter:blur(.375rem);
   border-bottom:1px solid rgb(17 228 162 / .45);
   color:#11e4a2;font-size:var(--fs-xs);font-weight:600;line-height:1.2;letter-spacing:.18em;text-transform:uppercase;
   text-shadow:0 0 .5rem rgb(17 228 162 / .45)
 }
 .stoerer-jahr{letter-spacing:.12em}
 .ort h3{margin:1.25rem 0 0;font-family:var(--display);font-weight:800;font-size:var(--fs-h5);line-height:1.05;letter-spacing:-.025em}
-.ort-adresse{margin:.35rem 0 0;color:rgb(18 32 24 / .72)}
+.ort-adresse{margin:.35rem 0 0;color:rgb(36 92 67 / .8)}
 .ort p:last-child{margin:.85rem 0 0;line-height:1.55}
 @media (min-width:48rem){
   .orte{grid-template-columns:repeat(3, minmax(0, 1fr))}

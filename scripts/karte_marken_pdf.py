@@ -3,12 +3,12 @@
 Nimmt die Logos aus dist/popup/karte/index.html (Abschnitt #marken), setzt sie mit Chrome auf eine
 Seite im Format der Karten-PDF (420,945 × 493,276 pt) und hängt sie als Seite 3 an das PDF an.
 Rahmen (Wellenlinie links/rechts/unten, Muscheln in den Ecken) und Creme-Grund kommen als Vektor
-aus Seite 1 (alles außer dem Rahmen weggeschnitten). Logos und Titel im Grün des PDFs (#214b37),
+aus Seite 1 (alles außer dem Rahmen weggeschnitten). Logos und Titel im Grün vom „Advent Pop-up“ (#245c43),
 Titel in Liberation Serif Italic 24,5 pt wie „Speisen“/„Getränke“.
 
 Aufruf (Vorschau-Server muss laufen: npm run dev):
   python3 scripts/karte_marken_pdf.py EINGANG.pdf AUSGANG.pdf
-EINGANG = PDF mit den zwei Seiten Speisen/Getränke (z. B. aus dem Git-Verlauf), AUSGANG = neues PDF mit 3 Seiten.
+EINGANG = PDF mit den zwei Seiten Speisen/Getränke (aus dem Git-Verlauf, vorher mit pdf_gruen.py umgefärbt), AUSGANG = neues PDF mit 3 Seiten.
 """
 import asyncio
 import base64
@@ -23,7 +23,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parent.parent
 KARTE = ROOT / "dist/popup/karte/index.html"
 SERVER = "http://localhost:4321"
-PDF_GRUEN = (0x21, 0x4B, 0x37)  # Grün der gedruckten Karte (Erics PDF)
+PDF_GRUEN = (0x24, 0x5C, 0x43)  # Grün vom „Advent Pop-up“ (seit 01.12.2026 auch im PDF, siehe pdf_gruen.py)
 WEB_GRUEN = "#245c43"  # Grün vom „Advent Pop-up“ (Web)
 W_PT, H_PT = 420.945, 493.276
 
@@ -36,18 +36,18 @@ def logos_html():
     # Filter: Web-Grün -> PDF-Grün
     defs = re.sub(r'0 0 0 0 [0-9.]+  0 0 0 0 [0-9.]+  0 0 0 0 [0-9.]+',
                   f'0 0 0 0 {r:.4f}  0 0 0 0 {g:.4f}  0 0 0 0 {b:.4f}', defs)
-    ul = ul.replace(WEB_GRUEN, "#214b37")
+    ul = ul.replace(WEB_GRUEN, "#%02x%02x%02x" % PDF_GRUEN)
     return ul, defs
 
 
 SEITE = """<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
 @page{{size:{w}pt {h}pt;margin:0}}
 html,body{{margin:0;background:transparent}}
-body{{width:{w}pt;height:{h}pt;position:relative;font-family:"Liberation Serif",serif;color:#214b37}}
+body{{width:{w}pt;height:{h}pt;position:relative;font-family:"Liberation Serif",serif;color:#245c43}}
 .titel{{position:absolute;left:31pt;right:31pt;top:15.2pt;margin:0;display:flex;align-items:center;gap:8pt;
   font-style:italic;font-weight:400;font-size:24.5pt;line-height:1.1}}
-.linie{{flex:1;position:relative;height:0;border-top:.75pt solid #214b37}}
-.linie::after{{content:"";position:absolute;top:-1.95pt;width:0;height:0;border:1.6pt solid #214b37;border-radius:50%}}
+.linie{{flex:1;position:relative;height:0;border-top:.75pt solid #245c43}}
+.linie::after{{content:"";position:absolute;top:-1.95pt;width:0;height:0;border:1.6pt solid #245c43;border-radius:50%}}
 .linie-l::after{{right:-1.6pt}}
 .linie-r::after{{left:-1.6pt}}
 ul{{position:absolute;left:31pt;right:31pt;top:58pt;bottom:36pt;margin:0;padding:0;list-style:none;

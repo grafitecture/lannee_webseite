@@ -16,7 +16,7 @@
   /* Farben aus Erics Karte */
   /* Grün seit 01.12.2026 wie „Advent Pop-up“ auf der Startseite (Martin: „Grün vom Advent Pop-up verwenden“; vorher #214b37 aus Erics Karte) */
   --gruen:#245c43;
-  --dunkel:#19392b;
+  --dunkel:#173f2d;
   --creme:#f8f3e8;
   --text:#262b27;
   --grau:#4c514d;
@@ -178,7 +178,7 @@ sup{font-family:var(--sans);font-size:var(--fs-xs);font-weight:700;line-height:0
 /* Sardinen-Sorten mit Fisch */
 .sorten{list-style:none;margin:.2rem 0 0;padding:0}
 .sorten li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);padding:.12rem .2rem}
-.sorten li::before{content:"";grid-row:1/span 2;width:1.35rem;height:.65rem;margin-top:.45em;background:url("/popup/karte/fisch.svg") left center/contain no-repeat}
+.sorten li::before{content:"";grid-row:1/span 2;width:1.35rem;height:.65rem;margin-top:.45em;background:url("/popup/karte/fisch.svg?v=2") left center/contain no-repeat}
 .sorten .info{grid-column:2}
 .chili{display:inline-block;width:1.2em;height:.8em;vertical-align:-.05em;margin-left:.15em}
 .dazu{margin:.4rem 0 0;padding:0 .2rem;font-size:var(--fs-small);color:var(--grau)}

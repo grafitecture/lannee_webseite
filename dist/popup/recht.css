@@ -24,7 +24,7 @@
 .recht-h{margin:0 0 .5rem;font-family:var(--display);font-weight:800;font-size:var(--fs-h6);line-height:1.25;letter-spacing:-.015em;color:#245c43}
 .recht-text p{margin:0 0 .75rem}
 .recht-text a{color:#245c43;text-decoration-thickness:1px;text-underline-offset:.2em}
-.recht-stand{font-size:var(--fs-small);color:rgb(18 32 24 / .65)}
+.recht-stand{font-size:var(--fs-small);color:rgb(36 92 67 / .75)}
 .recht-weiter{margin:2.25rem 0 0;padding-top:1.25rem;border-top:1px solid rgb(36 92 67 / .2);font-size:var(--fs-small);font-weight:600;color:#245c43}
 .recht-weiter a{text-underline-offset:.2em;text-decoration-thickness:1px}
 
