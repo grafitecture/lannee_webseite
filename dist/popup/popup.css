@@ -183,7 +183,7 @@ a{color:inherit}
   .fenster{grid-area:fenster;margin:calc(var(--a-py) * -1) calc(var(--rand) * -1) calc(var(--a-py) * -1) 0}
   .fenster::after{background:linear-gradient(to bottom, rgb(4 18 11 / .45) 0, transparent 35%)}
   /* Querformat: Logo steht auf Weiß – seit 01.12.2026 im Grün vom „Advent Pop-up“ ohne Schatten (picture in index.html); im Hochformat bleibt es weiß auf dem Foto */
-  .advent-logo{grid-area:logo;align-self:start;width:min(40rem, 40vw, 50svh);margin:var(--a-gap) 0 0;filter:none}
+  .advent-logo{grid-area:logo;align-self:start;width:min(40rem, 40vw, 50svh);margin:var(--a-gap) 0 0;filter:drop-shadow(0 1px 1px rgb(15 40 28 / .18)) drop-shadow(0 .3rem .8rem rgb(15 40 28 / .14))}
   .nikolaus{grid-area:auto;position:absolute;width:var(--n);top:calc(var(--a-py) + 3svh);left:calc(2 * var(--rand) + (100% - 3 * var(--rand)) * .56);translate:-50% 0;margin:0}
   .termine{column-gap:clamp(.5rem, 1.4vw, 1.25rem)}
   .termin-monat,.termin-hinweis{font-size:min(var(--a-p), 1.9vw)}
