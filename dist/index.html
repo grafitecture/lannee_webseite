@@ -21,16 +21,16 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff" href="/popup/fonts/inter-display-800.woff" crossorigin>
   <link rel="preload" as="image" href="/popup/lannee-holz.webp">
-  <link rel="preload" as="image" href="/popup/img/hero/e1-garnelen-brot-dip.webp?v=1">
   <link rel="stylesheet" href="/popup/popup.css?v=30">
-  <script src="/popup/popup.js?v=7" defer></script>
+  <script src="/popup/popup.js?v=8" defer></script>
 </head>
 <body>
   <!-- Advent-Pop-up (Hero): auf jedem Gerät genau eine Bildschirmhöhe -->
   <header class="advent">
-    <!-- 25 Bilder aus der Beilstraße (3 neue Fotos von Eric vom 29.11.2026 zuerst, dann 7 von Martin vom 28.11.2026), seit 29.11.2026 im Bildstil „Frisch & Farbig“ (Hof, Garage, Essen, Details), Überblendung per popup.js; ohne Skript bleibt Bild 1 -->
+    <!-- 25 Bilder aus der Beilstraße (3 Fotos von Eric vom 29.11.2026, 7 von Martin vom 28.11.2026, 15 bisherige), seit 29.11.2026 im Bildstil „Frisch & Farbig“. Seit 02.12.2026 zufällige Reihenfolge, bei jedem Laden neu (Martin): popup.js mischt, lädt das erste Bild und blendet über; die Reihenfolge hier im HTML spielt keine Rolle. Ohne Skript bleibt das Bild im noscript stehen. -->
     <div class="fenster" data-bilder>
-      <img class="fenster-bild fb-e1 ist-sichtbar" src="/popup/img/hero/e1-garnelen-brot-dip.webp?v=1" alt="Garnelen mit Zitrone, geröstetem Brot und Dip auf einem roten Emailleteller" width="1000" height="1333" fetchpriority="high">
+      <noscript><img class="fenster-bild fb-e1 ist-sichtbar" src="/popup/img/hero/e1-garnelen-brot-dip.webp?v=1" alt="Garnelen mit Zitrone, geröstetem Brot und Dip auf einem roten Emailleteller" width="1000" height="1333"></noscript>
+      <img class="fenster-bild fb-e1" data-src="/popup/img/hero/e1-garnelen-brot-dip.webp?v=1" alt="Garnelen mit Zitrone, geröstetem Brot und Dip auf einem roten Emailleteller" width="1000" height="1333" decoding="async">
       <img class="fenster-bild fb-e2" data-src="/popup/img/hero/e2-bar-lichterkette-gin.webp?v=1" alt="" width="1000" height="1333" decoding="async">
       <img class="fenster-bild fb-e3" data-src="/popup/img/hero/e3-austernbar-schriftzug.webp?v=1" alt="" width="1000" height="1333" decoding="async">
       <img class="fenster-bild fb-n1" data-src="/popup/img/hero/n1-garage-bar-boot-tag.webp?v=2" alt="" width="1000" height="1333" decoding="async">

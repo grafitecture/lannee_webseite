@@ -58,14 +58,18 @@
   text.classList.add('ist-aktuell');
 })();
 
-/* Hero: 15 Bilder aus der Beilstraße im Wechsel (Martin, 27.11.2026). Bild 1 ist sofort da,
-   jedes weitere wird erst kurz vor seinem Auftritt geladen. Pause, solange der Tab verdeckt ist.
-   Bei reduzierter Bewegung wird trotzdem gewechselt, nur ohne Zoom (CSS). */
+/* Hero: Bilder aus der Beilstraße im Wechsel (Martin, 27.11.2026), seit 02.12.2026 in zufälliger
+   Reihenfolge – bei jedem Laden neu gemischt, auch das erste Bild (Martin: „spiele bilder random aus.
+   bei jedem neuen laden neue reihenfolge“). Jede Runde zeigt jedes Bild genau einmal, danach wird neu
+   gemischt; an der Rundengrenze kommt nie zweimal dasselbe Bild hintereinander. Nichts wird im Browser
+   gespeichert (Datenschutz: kein Local Storage). Das erste Bild blendet aus dem Grün ein, sobald es
+   geladen ist; jedes weitere wird erst kurz vor seinem Auftritt geladen. Pause, solange der Tab
+   verdeckt ist. Bei reduzierter Bewegung wird trotzdem gewechselt, nur ohne Zoom (CSS). */
 (() => {
   const box = document.querySelector('.fenster[data-bilder]');
   if (!box) return;
   const bilder = [...box.querySelectorAll('.fenster-bild')];
-  if (bilder.length < 2) return;
+  if (!bilder.length) return;
   const STANDZEIT = 5500;
   const laden = (bild) => new Promise((fertig) => {
     if (bild.dataset.src) {
@@ -76,19 +80,50 @@
     bild.addEventListener('load', fertig, { once: true });
     bild.addEventListener('error', fertig, { once: true });
   });
-  let aktuell = 0;
-  laden(bilder[1]);
+  // Fisher-Yates: jede Reihenfolge gleich wahrscheinlich
+  const mischen = (liste) => {
+    for (let i = liste.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [liste[i], liste[j]] = [liste[j], liste[i]];
+    }
+    return liste;
+  };
+  let reihe = mischen([...bilder]);
+  let pos = 0;
+  // Bild an Stelle i der Reihe; reicht die Reihe nicht, kommt eine neu gemischte Runde dazu
+  const holen = (i) => {
+    while (i >= reihe.length) {
+      const runde = mischen([...bilder]);
+      if (runde.length > 1 && runde[0] === reihe[reihe.length - 1]) runde.push(runde.shift());
+      reihe = reihe.concat(runde);
+    }
+    return reihe[i];
+  };
+
   const weiter = async () => {
     if (document.hidden) return setTimeout(weiter, 1000);
-    const naechstes = (aktuell + 1) % bilder.length;
-    await laden(bilder[naechstes]);
-    bilder[naechstes].classList.add('ist-sichtbar');
-    bilder[aktuell].classList.remove('ist-sichtbar');
-    aktuell = naechstes;
-    laden(bilder[(aktuell + 1) % bilder.length]);
+    const jetzt = holen(pos);
+    const naechstes = holen(pos + 1);
+    await laden(naechstes);
+    naechstes.classList.add('ist-sichtbar');
+    jetzt.classList.remove('ist-sichtbar');
+    pos++;
+    if (pos >= bilder.length) { // abgelaufene Runde vorne abschneiden
+      reihe = reihe.slice(bilder.length);
+      pos -= bilder.length;
+    }
+    laden(holen(pos + 1));
     setTimeout(weiter, STANDZEIT);
   };
-  setTimeout(weiter, STANDZEIT);
+
+  const erstes = holen(0);
+  erstes.fetchPriority = 'high';
+  laden(erstes).then(() => {
+    erstes.classList.add('ist-sichtbar');
+    if (bilder.length < 2) return;
+    laden(holen(1));
+    setTimeout(weiter, STANDZEIT);
+  });
 })();
 
 /* Aktuelles Datumsfeld pulsiert, solange geöffnet ist – Sa/So 16–22 Uhr am aktuellen Adventswochenende
